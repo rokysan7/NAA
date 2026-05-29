@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nna-postgres-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nna}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nna_password}
+      POSTGRES_DB: ${POSTGRES_DB:-nna}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - nna_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nna} -d ${POSTGRES_DB:-nna}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  nna_pg_data:
+    name: nna_pg_data

@@ -1,0 +1,61 @@
+.venv/
+__pycache__/
+.env
+*.log
+.ruff_cache/
+.pytest_cache/
+.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Environment variables — 비밀이 들어가므로 절대 커밋 금지
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+
+# Alembic — versions 폴더의 __pycache__만 무시 (실제 마이그레이션 파일은 커밋해야 함)
+src/news_analyst_agent/db/migrations/versions/__pycache__/
+EOF
